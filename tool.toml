@@ -1,0 +1,25 @@
+[tool]
+id = "dev.kami.schema-validate"
+name = "schema-validate"
+version = "0.1.0"
+wasm = "target/wasm32-wasip2/release/schema_validate.wasm"
+
+[mcp]
+description = "Validate a JSON document against a JSON Schema (draft 2020-12/07/04). Returns structured errors with instance path and schema path."
+
+[[mcp.arguments]]
+name = "document"
+type = "object"
+description = "JSON document to validate (any valid JSON value)"
+required = true
+
+[[mcp.arguments]]
+name = "schema"
+type = "object"
+description = "JSON Schema to validate against (draft 2020-12, 07, or 04)"
+required = true
+
+[security]
+fs_access = "none"
+max_memory_mb = 64
+max_execution_ms = 5000
